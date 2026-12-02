@@ -1,0 +1,498 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\res}{r_*}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\diag}{diag}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+
+\title[The Bohr radius of the bidisc]{An exact characterization of the Bohr radius of the bidisc}
+\keywords{Bohr radius, bidisc, positive-real functions, unitary realization}
+\hypersetup{
+  pdftitle={An exact characterization of the Bohr radius of the bidisc},
+  pdfkeywords={Bohr radius, bidisc, positive-real functions, unitary realization}
+}
+\author{}
+\date{}
+
+\newcommand{\aiuse}{%
+  GPT-6.2 Astra was used to develop the proof. GPT-6.2 Sol
+  (max reasoning effort) was used to organize the manuscript and
+  the computational certificate. Gemini 4 Hydrogen (XHigh) was used
+  to polish the English exposition.%
+}
+\makeatletter
+\let\bohr@setabstract\@setabstract
+\renewcommand{\@setabstract}{%
+  \par\smallskip
+  \begingroup
+    \normalfont\Small
+    \leftskip=3pc \rightskip=3pc
+    \noindent\textsc{AI Manuscript.}\enspace\aiuse\par
+  \endgroup
+  \bohr@setabstract
+}
+\makeatother
+
+\begin{document}
+
+\begin{abstract}
+We characterize the Bohr radius $K_2$ of the unit bidisc as the unique
+radius at which the largest coefficient majorant in a one-parameter family
+of positive-real rational functions equals one. This family gives the upper
+bound. For the lower bound, estimates on the first two homogeneous parts
+localize a potential counterexample near a two-dimensional unitary
+realization. Eliminating the orthogonal complement gives an exact
+perturbation of that realization controlled by a positive-real matrix
+function. Convexity and monotonicity in the radius reduce the remaining
+comparison to a fixed perturbation endpoint. A computer-assisted
+certificate verifies the endpoint inequality with explicit bounds on
+interpolation, series tails, and roundoff.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main theorem}
+
+Let $K_2$ be the largest radius $r$ such that every holomorphic function $f(z,w)=\sum_{j,k\geq 0} a_{jk}z^j w^k$ on $\D^2$ satisfying $\abs{f}\leq 1$ obeys
+\[
+ \sum_{j,k\geq 0}\abs{a_{jk}}r^{j+k}\leq 1.
+\]
+For a holomorphic function $H$ on $\D^2$, let $H_d$ denote its homogeneous part of total degree $d$, and set
+\[
+ q_d(H)=\sum_{j+k=d}\abs{[z^j w^k]H},\qquad
+ M_r(H)=\sum_{d\geq 1}r^d q_d(H),\qquad
+ M_{r,\geq 2}(H)=\sum_{d\geq 2}r^d q_d(H).
+\]
+For $0\leq t\leq 1$, define $c=(1-t^2)/(1+t^2)$ and $s=2t/(1+t^2)$, and set
+\[
+ H_t(z,w)=\frac{1+is(z+w)-zw}{1-c(z+w)+zw},
+ \qquad B_r(t)=M_r(H_t).
+\]
+
+\begin{theorem}[Exact radius]\label{thm:radius}
+We have $K_2=R$, where $R$ is the unique solution of the equation
+\[
+ \max_{0\leq t\leq 1}B_R(t)=1.
+\]
+\end{theorem}
+
+The family $H_t$ gives the upper bound $K_2\leq R$. To prove the
+reverse inequality, we use the first two homogeneous parts to show that,
+for any putative counterexample, the compression of Agler's unitary
+realization~\cite{agler} to a two-dimensional subspace is close to unitary.
+At the unitary model, Patel's pairwise comparison~\cite{patel} gives the
+majorant $B_r(t)$. We prove that comparison by a recurrence for adjacent
+minors. The perturbation away from the model is controlled by a
+positive-real matrix function. Convexity and the endpoint certificate then
+give the required uniform bound.
+
+\section{Normalized positive-real functions and the upper bound}
+
+Let $\mathcal P$ denote the class of normalized positive-real functions, namely holomorphic functions $H$ on $\D^2$ satisfying $H(0)=1$ and $\Rea H>0$. The Bohr inequality at radius $r<1$ is equivalent to the bound $M_r(H)\leq 1$ for all $H\in\mathcal P$. Indeed, for a bounded holomorphic function $f$ on $\D^2$ with $\abs{f}\leq 1$, multiplying $f$ by a unimodular constant yields $f(0)=a\geq 0$ without altering the moduli of the coefficients. When $a<1$, the function $H=(1-f)/(1-a)$ belongs to $\mathcal P$, and the Bohr sum of $f$ at radius $r$ equals $a+(1-a)M_r(H)$. When $a=1$, $f$ is constant by the maximum principle. Conversely, if $M_r(H)>1$ for some $H\in\mathcal P$, choose $N$ so that
+$S=\sum_{d=1}^N r^d q_d(H)>1$. For $\varepsilon>0$ let
+$f_\varepsilon=(1-\varepsilon H)/(1+\varepsilon H)$, which maps $\D^2$ into $\D$.
+Each nonconstant Taylor coefficient of degree at most $N$ is
+$-2\varepsilon$ times the corresponding coefficient of $H$ plus
+$O(\varepsilon^2)$. The constant term is $1-2\varepsilon+O(\varepsilon^2)$.
+Thus the Bohr sum through degree $N$ equals
+$1+2\varepsilon(S-1)+O(\varepsilon^2)>1$ for all sufficiently small positive $\varepsilon$.
+
+For $H\in\mathcal P$, applying the one-variable Carath\'eodory inequality to the slice $\lambda\mapsto H(\lambda\zeta,\lambda)$ with $\zeta\in\T$ yields $\abs{H_d(\zeta,1)}\leq 2$ for every $d\geq 1$. Let $p(\zeta)=\sum_{j=0}^d c_j\zeta^j$ satisfy $\norm{p}_{\infty,\T}\leq 1$. Replacing $\zeta$ by a suitable unimodular multiple gives $c_0$ and $c_d$ the same phase. Taking the discrete mean square over the $d$-th roots of unity gives
+\[
+ (\abs{c_0}+\abs{c_d})^2+\sum_{j=1}^{d-1}\abs{c_j}^2\leq 1.
+\]
+The Cauchy--Schwarz inequality yields $\sum_{j=0}^d\abs{c_j}\leq\sqrt{d}$, and applying this to $p(\zeta)=H_d(\zeta,1)/2$ gives $q_d(H)\leq 2\sqrt{d}$. For degree three one also has $q_3(H)\leq 10/3$, proved in Appendix~\ref{sec:cubic}.
+
+Set
+\[
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ Y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\qquad
+ Z=\diag(1,-1),\qquad
+ D=\diag(z,w).
+\]
+When $A=cI+isX$ and $v=(1,1)^\top/\sqrt{2}$, direct inversion gives $2v^*(I-DA)^{-1}v-1=H_t$. Because $DA$ is a strict contraction on $\D^2$, its Cayley transform $(I+DA)(I-DA)^{-1}$ has positive real part, so $H_t\in\mathcal P$. Every function in this family has $q_1(H_t)=2$, and the homogeneous bound $q_d(H_t)\leq 2\sqrt{d}$ implies that $B_r(t)$ converges uniformly for $r\leq r_0<1$ and $t\in[0,1]$. Consequently, $\max_{0\leq t\leq 1}B_r(t)$ is continuous and strictly increasing in $r\in[0,1)$, starts at $0$ when $r=0$, and at $r=1/3$ is at least $B_{1/3}(0)=1$. Hence $R$ exists and is unique, and $K_2\leq R$.
+
+We fix the rational number $\res=0.3028253$ throughout the remainder of the paper. Only $R<\res$ is needed. Evaluating the first $15$ homogeneous degrees at $t=3559/10000$ gives
+\begin{equation}\label{eq:upper-witness}
+ \sum_{d=1}^{15}\res^d q_d(H_t)>1.00000006.
+\end{equation}
+Appendix~\ref{sec:arithmetic} gives the integer recurrence behind this bound. Because the omitted terms are nonnegative, this single value proves $R<\res$.
+
+\section{Coefficient comparison in dimension two}
+
+Any $2\times 2$ unitary matrix can be brought to the standard form $A=cI+isX$ with $c,s\geq 0$ and $c^2+s^2=1$ by phase rotations of the two variables and diagonal unitary conjugation. Indeed, the two diagonal entries have equal modulus. Scaling the two rows by variable phases makes both diagonal entries equal to the same nonnegative real number, after which the two off-diagonal entries are negative conjugates of each other, and a diagonal unitary conjugation turns both into $is$. When either the diagonal or the off-diagonal vanishes, choosing variable phases directly suffices. Let $v\in\mathbb{C}^2$ be a unit vector and write
+\[
+ vv^*=\tfrac{1}{2}(I+xX+yY+z_0Z),\qquad
+ (y,z_0)=(-su+cb,\,cu+sb),\qquad
+ x^2+u^2+b^2=1.
+\]
+The corresponding positive-real function is
+\begin{equation}\label{eq:HAv}
+ H_A=2v^*(I-DA)^{-1}v-1
+ =\frac{1-zw+u(z-w)+isx(z+w)}{1-c(z+w)+zw}.
+\end{equation}
+
+Let $d_{jk}=[z^j w^k](1-c(z+w)+zw)^{-1}$, with $d_{jk}=0$ whenever a subscript is negative. We prove the adjacent-minor nonnegativity required for Patel's pairwise comparison~\cite{patel} by a direct recurrence. Set $\Delta_{jk}=d_{j-1,k}d_{j,k-1}-d_{j-1,k-1}d_{jk}$. From $D_j(w)=\sum_k d_{jk}w^k=(c-w)^j/(1-cw)^{j+1}$ we differentiate to obtain $(1-cw)D'_{j-1}=jcD_{j-1}-(j-1)D_{j-2}$, where the last term vanishes for $j=1$. Extracting $[w^{k-1}]$ and also exchanging the indices $j$ and $k$, with $n=j+k-1$ and $a=d_{j-1,k-1}$, gives
+\[
+ k d_{j-1,k}=nca-(j-1)d_{j-2,k-1},\qquad
+ j d_{j,k-1}=nca-(k-1)d_{j-1,k-2}.
+\]
+For $j,k\geq 1$ with $j+k>2$, multiply these two identities and use the
+positive-degree recurrence $d_{rs}=c(d_{r-1,s}+d_{r,s-1})-d_{r-1,s-1}$
+at $(r,s)=(j,k)$ and $(j-1,k-1)$ to eliminate the adjacent sums. This gives
+\begin{equation}\label{eq:minor}
+ jk\,\Delta_{jk}=(j-1)(k-1)\Delta_{j-1,k-1}
+                   +(j+k-1)(1-c^2)d_{j-1,k-1}^{\,2}.
+\end{equation}
+At $(j,k)=(1,1)$ we have $d_{00}=1$, $d_{10}=d_{01}=c$ and
+$d_{11}=2c^2-1$, so $\Delta_{11}=1-c^2$ also satisfies \eqref{eq:minor}.
+The cases $j=0$ or $k=0$ give $\Delta_{jk}=0$ by the index convention.
+Induction now gives $\Delta_{jk}\geq0$ everywhere.
+
+For $j+k>0$, \eqref{eq:HAv} gives each pair of coefficients in the form $a_0\pm u a_1+isx a_2$, where $a_0=d_{jk}-d_{j-1,k-1}$, $a_1=d_{j-1,k}-d_{j,k-1}$, and $a_2=d_{j-1,k}+d_{j,k-1}$. Let $L\geq 0$ satisfy $L^2=a_0^2+s^2 a_2^2$. Using $d_{jk}=ca_2-d_{j-1,k-1}$ gives $L^2-a_1^2=4\Delta_{jk}\geq 0$. When $L>0$, substituting $x^2\leq 1-u^2$ allows a direct verification by squaring that
+\[
+ \abs{a_0\pm u a_1+isx a_2}\leq L\pm u a_0 a_1/L.
+\]
+The right-hand side is nonnegative, and the difference of squares is at least $u^2 s^2 a_2^2(1-a_1^2/L^2)\geq 0$. When $L=0$, both coefficients vanish. Summing over all coordinate pairs bounds $M_r(H_A)$ by the balanced value $B_r(t)$ corresponding to $u=b=0$, where diagonal entries with $j=k$ are counted once as a single coefficient by halving the two identical moduli. For the $zw$ term, the modulus is $2s\sqrt{1-c^2(u^2+b^2)}$, so the inequality $2(1-\sqrt{1-a})\geq a$ gives
+\begin{equation}\label{eq:balance}
+ M_r(H_A)\leq B_r(t)-r^2\gamma,\qquad
+ \gamma=sc^2(u^2+b^2).
+\end{equation}
+
+\section{The two-dimensional compression and exact perturbation}
+
+Agler's realization theorem on the bidisc~\cite[Theorem~2.4]{agler} represents every $H\in\mathcal P$ in the form
+\begin{equation}\label{eq:realization}
+ H=2v^*(I-D_{\mathcal H}U)^{-1}v-1,\qquad
+ D_{\mathcal H}=zP_1+wP_2,
+\end{equation}
+where $U$ is unitary on a Hilbert space $\mathcal H$, $P_1$ and $P_2$ are complementary orthogonal projections, and $\norm{v}=1$. Specifically, for $g=(H-1)/(H+1)$, take an isometric realization $g=a^* D_{\mathcal H}(I-WD_{\mathcal H})^{-1}b_0$ with isometric colligation matrix $\left(\begin{smallmatrix}0&a^*\\ b_0&W\end{smallmatrix}\right)$. To pass from the isometry $J$ of this colligation on
+$\mathcal K=\mathbb C\oplus\mathcal H$ to a unitary, let
+$\mathcal F=\mathcal K\ominus J\mathcal K$ and extend $J$ by
+\[
+ (x;f_1,f_2,\ldots)\longmapsto (Jx+f_1;f_2,f_3,\ldots)
+ \quad\text{on }\mathcal K\oplus\mathcal F^{\oplus\mathbb N}.
+\]
+Adjoining the new copies of $\mathcal F$ to the first state subspace
+leaves the transfer function unchanged, since the original subspace is
+invariant under the extension and under the coordinate multipliers. Setting $U=W+b_0 a^*$ and $v=a$ gives a unitary $U$ satisfying $Ua=b_0$. The rank-one resolvent identity yields $a^*(I-D_{\mathcal H}U)^{-1}a=(1-g)^{-1}$, which establishes \eqref{eq:realization}.
+
+Suppose that $M_R(H)>1$. Set $a_i=\abs{v^* P_i U v}$ for $i=1,2$ and $\ell=a_1+a_2$, so that $q_1(H)=2\ell\leq 2$. The finite arithmetic bound \eqref{eq:jet-lower} and the contraction estimates in Appendix~\ref{sec:geometry} imply $a_1,a_2>0$. Let $E=\operatorname{span}\{P_1 v, P_2 v\}$. In the orthonormal frame determined by the two components $P_1 v$ and $P_2 v$, the compression $P_EU|_E$ has left polar decomposition $V=CA$ with $C\geq0$ and $A$ unitary, where $P_E$ is the orthogonal projection onto $E$. Set $\sigma=\tr(I-C)$. Appendix~\ref{sec:geometry} proves that $\sigma\leq e/(1+\kappa)$ for $e=1/10$ and $\kappa=0.07$, and confines $(t,u,b)$ to the bands in Table~\ref{tab:bands}. After bringing $A$ to standard form $cI+isX$, apply the same phase normalization to $V$ and $v$. Replacing $H$ by $\overline{H(\overline{z},\overline{w})}$ if needed and conjugating by $\diag(1,-1)$ preserves $A$ while reversing the sign of $x$, so we may assume $x\geq 0$.
+
+With respect to $E\oplus E^\perp$, write
+\[
+ U(A^*\oplus I)=\begin{pmatrix}C&U_{12}\\ U_{21}&U_{22}\end{pmatrix},
+\]
+and set $D_\perp=D_{\mathcal H}|_{E^\perp}$. Since $E$ reduces $D_{\mathcal H}$, eliminating the orthogonal complement $E^\perp$ produces
+\[
+ \widetilde C=C+U_{12}(I-D_\perp U_{22})^{-1}D_\perp U_{21}.
+\]
+It satisfies $\widetilde C(0)=C$ and $\norm{\widetilde C}\leq 1$. The norm bound follows from unitarity of $U(A^*\oplus I)$ together with the fact that the input on $E^\perp$ equals the output multiplied by the strict contraction $D_\perp$. By the same elimination, $H=2v^*(I-D\widetilde C A)^{-1}v-1$.
+
+Set $G=(I-DA)^{-1}$, $P=I-\widetilde C$, and $\Omega=AGD$. We claim that $I+\Omega P$ is invertible on $\D^2$, that $Q=P(I+\Omega P)^{-1}$ has positive semidefinite real part, and that $Q(0)=I-C$. Indeed, $\norm{\widetilde C}\leq 1$ implies $2\Rea P\geq P^* P$, while $I+2\Omega=(I+AD)(I-AD)^{-1}$ has strictly positive real part on $\D^2$. For any $y\in\mathbb{C}^2$, writing $z'=Py$ and $x'=y+\Omega z'$ gives
+\[
+ \Rea(x'^* z')\geq \tfrac{1}{2}\norm{z'}^2+z'^*(\Rea\Omega)z'\geq 0.
+\]
+If $x'=0$, strict positivity of $\Rea(I+2\Omega)$ forces $z'=0$ and hence $y=0$, so $I+\Omega P$ is invertible, $\Rea Q\geq 0$, and $Q(0)=P(0)=I-C$. The resolvent identity gives
+\begin{equation}\label{eq:exact-perturbation}
+ H=H_A-2v^* GDQAGv.
+\end{equation}
+If $\sigma=0$, then $\Rea Q\geq 0$ and $Q(0)=0$. Applying the minimum principle for harmonic functions to the real part of the quadratic form of $Q$ on each fixed vector yields $Q\equiv 0$, in which case \eqref{eq:balance} already gives $M_R(H)\leq 1$, contradicting $M_R(H)>1$.
+
+Assume henceforth that $\sigma>0$, and set
+\[
+ T=Q/\sigma,\qquad L_T=-2v^*GDTAGv,\qquad p=(Av)^*T(0)(Av).
+\] Write $x_1=Av$, $d^2=\sigma p$, and $d_1=\norm{\abs{Cx_1}-\abs{v}}$, where absolute values of vectors are taken componentwise. Using $q_1(H)=2\langle\abs{v},\abs{Cx_1}\rangle$ and $0\leq I-C\leq eI$, we obtain
+\[
+ 2(1-\ell)=1-\norm{Cx_1}^2+d_1^2\geq (2-e)d^2+d_1^2.
+\]
+Similarly, $\norm{(I-C)x_1}\leq\sqrt{e}\,d$. Since the $Z$-coordinates of the density matrices $vv^*$ and $(Av)(Av)^*$ differ by $2sb$, we have $s\abs{b}\leq\norm{\abs{Av}-\abs{v}}\leq d_1+\sqrt{e}\,d$. Put $\lambda=1.8823$ and $\eta=0.1503$. Because $(2-e-\lambda)(1-\eta)>e\eta$, completing the square yields
+\begin{equation}\label{eq:penalty}
+ 2(1-\ell)\geq\lambda\sigma p+\eta s^2 b^2.
+\end{equation}
+The constants in this loss estimate are independent of the radius $R$.
+
+\section{Convex endpoint comparison and completion of the main proof}
+
+For $0\leq\tau\leq e$, define
+\[
+ F_r(\tau)=2r+M_{r,\geq 2}(H_A+\tau L_T)-r\lambda\tau p-r\eta s^2 b^2,\qquad
+ D_r=r^2\gamma+r\eta s^2 b^2.
+\]
+For fixed $r$, $F_r(\tau)$ is convex in $\tau$. Combining \eqref{eq:exact-perturbation} and \eqref{eq:penalty} gives $M_r(H)\leq F_r(\sigma)$. Applying the pairwise comparison to all terms of total degree at least $2$, retaining the $zw$ deficit $r^2\gamma$, and using $q_1(H_t)=2$ gives $F_r(0)\leq B_r(t)-D_r$.
+
+At $r=R$, we have $B_R(t)\leq 1$. Since $(e-\sigma)/\sigma\geq\kappa$ and $B_R(t)-1-D_R\leq 0$, convexity implies that if $F_R(e)+\kappa(B_R(t)-1-D_R)\leq 1$, then
+\[
+ \begin{split}
+ F_R(\sigma)-1
+ &\leq \frac{\sigma}{e}\bigl(F_R(e)-1\bigr)
+      +\Bigl(1-\frac{\sigma}{e}\Bigr)\bigl(B_R(t)-1-D_R\bigr)\\
+ &\leq 0.
+ \end{split}
+\]
+For fixed parameters $(t,u,b,T)$, the function $F_r(e)+\kappa(B_r(t)-1-D_r)$ is increasing on $[0,\res]$. Indeed, the two absolute-value series $M_{r,\geq 2}(H_A+eL_T)$ and $\kappa B_r(t)$ are individually nondecreasing in $r$, and the remaining quadratic in $r$ has derivative at least $2-\lambda e-(1+\kappa)\eta-2\kappa\res>0$, using $p\leq 1$, $s^2 b^2\leq 1$, and $\gamma\leq 1$. It therefore suffices to evaluate the comparison at the upper radius $\res$. Take $\rho_b=0.04868$ and $\rho_u=0.00641$. Since
+$\rho_b\leq(1+\kappa)\eta\res$, $\rho_u\leq\kappa\res^2$, and
+$e\lambda\res>0.057$, we bound $F_{\res}(e)+\kappa(B_{\res}(t)-1-D_{\res})$
+above by
+\begin{equation}\label{eq:endpoint}
+ \mathcal E(t,u,b,T)
+ =2\res+M_{\res,\geq 2}(H_A+eL_T)-0.057p
+    -\rho_b s^2 b^2-\rho_u\gamma+\kappa(B_{\res}(t)-1).
+\end{equation}
+
+\begin{proposition}[Finite endpoint bound]\label{prop:certificate}
+On every parameter band in Table~\ref{tab:bands}, every holomorphic matrix $T$ on $\D^2$ satisfying $\Rea T\geq 0$, $T(0)\geq 0$, and $\tr T(0)=1$ obeys $\mathcal E(t,u,b,T)<1$.
+\end{proposition}
+
+Appendix~\ref{sec:endpoint-cert} proves Proposition~\ref{prop:certificate} by a continuous covering argument reduced to a finite verification. Applying Proposition~\ref{prop:certificate} yields $M_R(H)\leq F_R(\sigma)\leq 1$, contradicting $M_R(H)>1$. Hence $K_2\geq R$, which completes the proof of Theorem~\ref{thm:radius}.
+
+\appendix
+
+\section{Cubic bound via a Toeplitz Gram matrix}\label{sec:cubic}
+
+Let $p(\zeta)=\sum_{j=0}^3 c_j\zeta^j$ satisfy $\norm{p}_{\infty,\T}\leq 1$. Multiplying $\zeta$ by a unimodular constant gives $c_1$ and $c_2$ the same phase, and we choose $\xi\in\T$ such that $\abs{\overline{\xi}c_0+c_3}=\abs{c_0}+\abs{c_3}$. Define $u_0=(1,2,-2,-1)^\top$, $u_1=(0,1,1,0)^\top$, and $u_2=(\xi,0,0,1)^\top$. The matrix $S=u_0 u_0^*+6u_1 u_1^*+9u_2 u_2^*$ is a positive semidefinite $4\times 4$ Toeplitz matrix with diagonal entries equal to $10$~\cite[Section~3]{tomar}. Treating $S$ as the Gram matrix of vectors $e_0,\dots,e_3$, the shift $e_j\mapsto e_{j+1}$ is isometric on $\operatorname{span}(e_0,e_1,e_2)$ and extends to a unitary operator $U_0$. Writing $\mathbf c=(c_0,c_1,c_2,c_3)^\top$, we obtain
+\[
+ \mathbf c^* S\mathbf c=\norm{p(U_0)e_0}^2\leq\norm{e_0}^2=10.
+\]
+Hence $9(\abs{c_0}+\abs{c_3})^2+6(\abs{c_1}+\abs{c_2})^2\leq 10$. The Cauchy--Schwarz inequality bounds the sum of the four moduli by $5/3$. Applying this to $H_3(\zeta,1)/2$ yields $q_3(H)\leq 10/3$.
+
+\section{Two rational arithmetic checks}\label{sec:arithmetic}
+
+At the parameter $t=3559/10000$ in \eqref{eq:upper-witness}, set $D_0=10000^2+3559^2$, $C_0=10000^2-3559^2$, and $S_0=2\cdot 10000\cdot 3559$. The scaled integer denominator coefficients $d'_{jk}=D_0^{j+k}d_{jk}$ follow the recurrence starting from $d'_{00}=1$. With $a=d'_{j-1,k}+d'_{j,k-1}$ and $b_0=D_0^2 d'_{j-1,k-1}$, we have $d'_{jk}=C_0 a-b_0$, and the corresponding coefficient of $H_t$ is $(C_0 a-2b_0+iS_0 a)/D_0^{j+k}$. Flooring $10^{10}$ times the modulus of each coefficient and summing over each total degree $d$ produces the following table.
+\begin{center}
+\begin{tabular}{@{}rr@{\hspace{1.8em}}rr@{\hspace{1.8em}}rr@{}}
+\toprule
+$d$ & $10^{10}q_d$ lower bound & $d$ & $10^{10}q_d$ lower bound & $d$ & $10^{10}q_d$ lower bound \\
+\midrule
+ 1 & 20000000000 &  6 & 40863816014 & 11 & 52825453466 \\
+ 2 & 28138540867 &  7 & 44324144530 & 12 & 54963264652 \\
+ 3 & 33170177972 &  8 & 46940039270 & 13 & 56707822210 \\
+ 4 & 35596265860 &  9 & 48723263758 & 14 & 58381536145 \\
+ 5 & 37662979070 & 10 & 50580941661 & 15 & 60367935996 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Multiplying each lower bound by $\res^d/10^{10}$ and summing gives \eqref{eq:upper-witness}.
+
+For a counterexample with $M_R(H)>1$, monotonicity from $R<\res$ implies $M_{\res}(H)>1$. Set $Q_3=10/3$, and for $4\leq d\leq 15$ let $Q_d$ be an upward rational enclosure of $2\sqrt{d}$. Using $2\sum_{d\geq 16}d\res^d=2\res^{16}(16-15\res)/(1-\res)^2$ to bound the tail $\sum_{d\geq 16}q_d(H)\res^d$, we verify the rational inequalities
+\[
+ 2\res+2.73876\,\res^2+\sum_{d=3}^{15}Q_d\res^d
+             +\frac{2\res^{16}(16-15\res)}{(1-\res)^2}<1,\qquad
+ 6.6044\,\res<2.
+\]
+Combining these with $q_1(H)=2\ell$ gives
+\begin{equation}\label{eq:jet-lower}
+ q_2(H)>2.73876+6.6044(1-\ell).
+\end{equation}
+The accompanying script \texttt{geometry.py} verifies both sets of rational inequalities using integer square roots.
+
+\section{Enclosing the active parameters}\label{sec:geometry}
+
+Let $v_i=P_i v$, $w_i=P_i Uv$, $\alpha_i=\norm{v_i}^2$, and $\beta_i=\norm{w_i}^2$ for $i=1,2$. When every component is nonzero, form the two orthonormal frames $J_v$ and $J_w$ from the normalized vectors, choosing phases so that the inner products between corresponding columns are nonnegative. Define $B=J_v^* U J_w$ and $V=J_v^* U J_v$. Expanding the four terms in the quadratic part of \eqref{eq:realization} and applying Cauchy--Schwarz gives
+\begin{equation}\label{eq:frob}
+ q_2(H)/2\leq\sum_{i,j=1}^2\sqrt{\alpha_i\beta_j}\abs{B_{ij}}\leq\norm{B}_F.
+\end{equation}
+If any component $v_i$ or $w_j$ vanishes, the corresponding compression has rank at most one, and the same calculation yields $q_2(H)\leq 2$, contradicting \eqref{eq:jet-lower}.
+
+Set $m=\min(a_1,a_2)/\ell$, $\delta=1-\ell$, $d_0=(2\ell(1-m)-1)_+$, and $\chi=1-d_0^2$. Let $W_0$ be the matrix obtained by multiplying $\sqrt{\alpha_i\beta_j}$ by the phase of $B_{ij}$. By construction, $q_2(H)/2\leq\Rea\tr(W_0^* B)$. We have $\norm{W_0}_F=1$ and $\abs{\det W_0}\leq 2\sqrt{\alpha_1\alpha_2\beta_1\beta_2}$. For the index $i$ attaining $\max(a_1,a_2)$, the average endpoint mass $\bar\alpha=(\alpha_i+\beta_i)/2$ satisfies $\bar\alpha\geq\ell(1-m)$, and hence
+\[
+ 4\sqrt{\alpha_1\alpha_2\beta_1\beta_2}
+ \leq 4\bar\alpha(1-\bar\alpha)\leq\chi.
+\]
+Thus $\norm{W_0}_*\leq\sqrt{1+\chi}$, where $\norm{\cdot}_*$ denotes the sum of singular values. Because $B$ is a contraction, $q_2(H)\leq 2\sqrt{1+\chi}$. Inserting the coarse upper bound $2\sqrt{2}$ into \eqref{eq:jet-lower} yields $\ell>0.9864$. For fixed $m$, the downward slope of $2\sqrt{1+\chi}$ in $\ell$ has magnitude at most $4$, so $2\sqrt{1+\chi}-6.6044(1-\ell)$ increases with $\ell$. If $m\leq 0.32$, evaluating at $\ell=1$ and $m=0.32$ gives a value below $2.73876$, contradicting \eqref{eq:jet-lower}. Therefore $m>0.32$.
+
+\paragraph*{Two trace defects}
+Let $h=(2.73876+6.6044(1-\ell))/2$ and $p_B=2-\norm{B}_*$. Since the singular values of $B$ do not exceed $1$, \eqref{eq:frob} implies $p_B\leq 1-\sqrt{h^2-1}$. When $L=\sqrt{1+\chi}$ and $h(L+d_0)\geq 2$, we also have
+\begin{equation}\label{eq:defect-p}
+ p_B\leq\frac{2(L-h)}{L-d_0}.
+\end{equation}
+Indeed, if $\omega\geq\sqrt{1-\omega^2}$ is the larger singular value of $W_0$, then $\omega\geq(L+d_0)/2$. The trace inequality for singular values gives $h<\omega+(1-p_B)\sqrt{1-\omega^2}$. Since the derivative of $(h-\omega)/\sqrt{1-\omega^2}$ has the same sign as $h\omega-1$, substituting the smallest admissible $\omega=(L+d_0)/2$ yields \eqref{eq:defect-p}.
+
+Next set $K=J_w^* J_v\geq 0$ and $w_B=2-\tr K$. Writing $b_i=\sqrt{\alpha_i\beta_i}-a_i$, we have $\sum_{i=1}^2 b_i\leq\delta$ and $w_B=\sum_{i=1}^2 b_i/(a_i+b_i)$. Replacing each $a_i$ by $\ell m$ and averaging by concavity gives
+\begin{equation}\label{eq:defect-w}
+ w_B\leq\frac{\delta}{\ell m+\delta/2}.
+\end{equation}
+Dividing two-column orthonormal frames $J,J'$ by $\sqrt{2}$ in the real Frobenius inner product and optimizing over the column basis gives $\norm{J^* J'}_*/2$ as the cosine of the angle between them. Applying the spherical triangle inequality to the three frames $J_v$, $UJ_w$, and $UJ_v$ yields
+\begin{equation}\label{eq:defect-v}
+ \sigma\leq p_B+w_B-\tfrac{1}{2}p_B w_B+
+        2\sqrt{p_B w_B(1-p_B/4)(1-w_B/4)},
+\end{equation}
+which is the cosine addition formula for the sum of the two angles.
+
+\paragraph*{Polar factor and positions}
+From $V=BK+J_v^* U(I-J_w J_w^*)J_v$, we obtain
+\[
+ \norm{V-B}\leq w_B+\sqrt{p_B(2-p_B)w_B(2-w_B)},
+\]
+where the second term comes from the operators out of the projections, whose squared norms are bounded by $\norm{I-BB^*}$ and $\norm{I-K^*K}$. The perturbation of the unitary polar factor is therefore bounded by
+\begin{equation}\label{eq:polar}
+ E_A=\frac{2\left(w_B+\sqrt{p_B(2-p_B)w_B(2-w_B)}\right)}{2-\sigma-p_B}.
+\end{equation}
+Specifically, if $V=AS$ and $B=A_B T_0$ are the right polar decompositions, set $F=I-A^* A_B$. Then $SF+FT_0=A^*(V-B)-(V^*-B^*)A_B$. Writing $F=\int_0^\infty e^{-tS}(SF+FT_0)e^{-tT_0}\,dt$ and bounding the smallest eigenvalues of $S$ and $T_0$ from below by $1-\sigma$ and $1-p_B$ yields \eqref{eq:polar}.
+
+Put $c_B=\abs{(A_B)_{11}}$. Then
+\begin{equation}\label{eq:cb}
+ h-p_B<c_B+\sqrt{\chi}\sqrt{1-c_B^2},
+\end{equation}
+because $\norm{B-A_B}_F\leq p_B$, while in \eqref{eq:frob} the diagonal weights sum to at most $1$ and the off-diagonal weights sum to at most $2\sqrt{\bar\alpha(1-\bar\alpha)}\leq\sqrt{\chi}$. Putting $h_0=h-p_B>1$ and solving the quadratic inequality in \eqref{eq:cb} yields the two enclosure endpoints for $c_B$,
+\[
+ \frac{h_0\pm\sqrt{\chi(1+\chi-h_0^2)}}{1+\chi}.
+\]
+Because $\abs[\big]{\abs{A_{11}}-c_B}\leq E_A$, expanding these endpoints outward by $E_A$ encloses $c=\abs{A_{11}}$.
+
+Still writing $x_1=Av$, the standard form gives $\abs[\big]{\abs{(v)_1(x_1)_1}^2-\abs{(v)_2(x_1)_2}^2}=c\abs{u}$, and the $Z$-coordinate difference between the two unit vectors $x_1$ and $v$ gives $\norm{\abs{x_1}-\abs{v}}\geq s\abs{b}$. Since the sum of the two product moduli is at most $1$, the difference of their squares is at most the absolute difference of their moduli. Replacing $x_1$ by $Cx_1$ incurs an error of at most $\sum_i\abs{(v)_i}\abs[\big]{\abs{(x_1)_i}-\abs{(Cx_1)_i}}\leq\norm{(I-C)x_1}$. By the spectral decomposition and $\norm{Cx_1}\geq\ell$,
+\[
+ \norm{(I-C)x_1}^2\leq\frac{\sigma}{2-\sigma}(1-\norm{Cx_1}^2).
+\]
+Splitting $\norm{\abs{x_1}-\abs{v}}$ by the triangle inequality and applying Cauchy--Schwarz with $\norm{\abs{Cx_1}-\abs{v}}^2+1-\norm{Cx_1}^2=2\delta$ gives
+\begin{equation}\label{eq:positions}
+ \abs{u}\leq\frac{1-2m+\sqrt{\sigma(1-\ell^2)/(2-\sigma)}}{c},
+ \qquad
+ b^2\leq\frac{2\delta}{(1-\sigma/2)(1-c^2)}.
+\end{equation}
+
+\paragraph*{Interval enclosure}
+Starting from $[0.9864,1]\times[0.32,0.5]$, we bisect alternately in $\ell$ and $m$. On each rectangle, the upper endpoint of $\ell$ gives a lower bound for $h$, and the lower endpoint of $\ell$ together with the upper endpoint of $m$ gives an upper bound for $\chi$. If $h^2\geq 1+\chi$, the rectangle is excluded. Otherwise we compute the enclosures \eqref{eq:defect-p}--\eqref{eq:positions} in order, intersect the resulting $c$-interval with the bands in Table~\ref{tab:bands} using the monotonicity of $t\mapsto c$, and check both position bounds. A rectangle is accepted once its upper bound for $\sigma$ is at most
+$10/107$, the full $c$-interval is contained in the union of the converted
+bands, and both position bounds hold on every intersection. All square roots use integer square roots with directed rounding. The replay produces $925$ accepted rectangles and $9$ excluded rectangles, with maximum depth $14$.
+
+\begin{table}[ht]
+\centering
+\caption{Continuous enclosures for the active parameters. Endpoints and upper bounds are in units of $10^{-3}$.}\label{tab:bands}
+\begin{tabular}{r@{\enspace--\enspace}r r r@{\qquad} r@{\enspace--\enspace}r r r}
+\toprule
+\multicolumn{2}{c}{$t$} & $\abs{u}$ & $\abs{b}$ &
+\multicolumn{2}{c}{$t$} & $\abs{u}$ & $\abs{b}$ \\
+\midrule
+150 & 200 & 250 & 340 & 450 & 500 & 560 & 225 \\
+200 & 250 & 336 & 340 & 500 & 550 & 568 & 210 \\
+250 & 300 & 400 & 320 & 550 & 600 & 570 & 190 \\
+300 & 350 & 456 & 300 & 600 & 650 & 552 & 160 \\
+350 & 400 & 500 & 270 & 650 & 700 & 450 & 120 \\
+400 & 450 & 532 & 250 & \multicolumn{2}{c}{} & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Continuous covering for the endpoint certificate}\label{sec:endpoint-cert}
+
+This appendix verifies Proposition~\ref{prop:certificate} with the parameters
+\[
+ e=0.1,\qquad \kappa=0.07,\qquad \rho_b=0.04868,\qquad \rho_u=0.00641.
+\]
+These constants satisfy the three rational comparisons preceding \eqref{eq:endpoint}.
+
+\paragraph*{Tail bounds from the positive-real matrix}
+For $\zeta\in\T^2$, integrate the slice $\lambda\mapsto T(\lambda\zeta)$ around the circle of radius $\rho<1$. Since $\Rea T\geq 0$, the Cauchy--Schwarz inequality gives, for any unit vectors $a,b\in\mathbb{C}^2$ and any $d\geq 1$,
+\[
+ \abs{a^* T_d(\zeta)b}\leq 2\sqrt{a^* T(0)a}\sqrt{b^* T(0)b}\leq 2,
+\]
+first with a factor $\rho^d$ on the left and then letting $\rho\uparrow 1$. Thus $\norm{T_d}_{\infty,\T^2}\leq 2$ for $d\geq 1$, while $\norm{T_0}=\norm{T(0)}\leq 1$. Each homogeneous matrix term $(DA)^j$ of $G$ has operator norm at most $1$ on $\T^2$. In the degree-$d$ part of $L_T=-2v^* GDTAGv$, when $T$ contributes degree $k$, there are $d-k$ ways to split the remaining factors between the left and right copies of $G$. Summing over $k$ gives $\norm{(L_T)_d}_{\infty,\T^2}\leq 2d^2$. By Parseval on $\T^2$, the part of the endpoint sum with total degree exceeding $10$ is bounded above uniformly by
+\begin{equation}\label{eq:tail}
+ \sum_{d>10}(2+0.2d^2)\sqrt{d+1}\,\res^d.
+\end{equation}
+The tail bound applies to $T$ itself. The boundary-atom representation below is used for the finite truncation to degree $10$.
+
+\paragraph*{Finite terms via the Haar phase-difference marginal}
+Let $\mu$ be the radial boundary limit measure of $\Rea T$ on $\T^2$, with coordinates $(\xi,\eta)$ taken to be the conjugates of the boundary coordinates. Its total mass is $T(0)$. Writing $\nu=\tr\mu$ and $d\mu=M\,d\nu$, the scalar measure $\nu$ is a probability measure, $M\geq 0$, $\tr M=1$, and termwise integration yields
+\begin{equation}\label{eq:herglotz}
+ T(z,w)=\int_{\T^2} M\left(\frac{2}{(1-\xi z)(1-\eta w)}-1\right)d\nu.
+\end{equation}
+Because $T$ is holomorphic, all mixed-sign Fourier coefficients of $\Rea T$ vanish. Hence all nonzero moments of the pushforward of $\nu$ under $(\xi,\eta)\mapsto\xi\overline{\eta}$ vanish, meaning that the phase difference is uniformly distributed. Substituting \eqref{eq:herglotz} into the truncation of total degree at most $10$, convexity of the modulus permits taking the supremum over the common phase and the matrix $M$ for each fixed phase difference before averaging uniformly over the phase difference.
+
+\paragraph*{Three interpolations}
+If a complex-valued or matrix-valued function $g$ satisfies $\norm{g''}\leq K$ on an interval of length $h$, its error relative to linear interpolation between the endpoints is at most $\tfrac{1}{2}K h^2 q(1-q)$, where $q\in[0,1]$ is the relative position. For complex Taylor coefficients we interpolate before taking moduli, so the same bound carries over to the corresponding weighted sum of moduli.
+
+\begin{enumerate}
+ \item \textbf{The parameter $t$.}
+ On each row of Table~\ref{tab:bands}, fix $u,b,T$. Writing $\theta=2\arctan t$, we have $A=e^{i\theta X}$ and $v=e^{-i\theta X/2}v_0$, with $v_0$ independent of $t$. The first and second derivatives with respect to $t$ of the full factor $e^{i\theta X}$ have norms at most $2$ and $4$, while the corresponding bounds for the half factor $e^{-i\theta X/2}$ are $1$ and $1$. In the degree-$d$ term of $H_A$, merging the rightmost $A$ with the right half factor leaves two half factors of combined weight one, so the second derivative norm is at most $8d^2$. In $L_T$, a split contributing $T_k$ carries weight $d-k$ in full factors, giving a second derivative norm of at most $8(d^3+2\sum_{j=1}^{d-1}j^3)$. Passing to coefficient sums via Parseval on $\T^2$ and including the balanced family and penalty terms allows $K=26$ for the interpolation error. The script \texttt{check-constants.js} verifies this constant with upward integer rounding, using $\abs{p''}\leq 4$, $\abs{(s^2)''}\leq 12$, and $\abs{(sc^2)''}\leq 48$. Thus endpoint upper bounds $L_a$ and $L_b$ yield the interval upper bound
+ \begin{equation}\label{eq:bridge}
+  (1-q)L_a+qL_b+13(b-a)^2 q(1-q).
+ \end{equation}
+
+ \item \textbf{The coordinates $u$ and $b$.}
+ At each chosen $t$-endpoint, still keeping $T$ fixed, we interpolate linearly in $u$ and then in $b$. Both $y$ and $z_0$ are linear in $(u,b)$, so only $x=\sqrt{1-u^2-b^2}$ requires second-order estimates. Both pure second partial derivatives of $x$ have absolute value at most $(1-u^2-b^2)^{-3/2}$. For $H_A$, the coefficients along $x$ up to degree $10$ are computed directly from the matrix inverse, while the higher degrees of $H_A$ and all degrees of $L_T$ along $x$ are bounded using the preceding homogeneous norm bounds and $\norm{X}_*=2$. The slope of $p$ with respect to $x$ is at most $1/2$. Adding the pure second derivatives of the two explicit quadratic penalty terms produces the remainder bounds \texttt{lift} and \texttt{vert}.
+
+ \item \textbf{The two boundary phases.}
+ For the truncated atoms in \eqref{eq:herglotz}, write $\arg\xi=\phi+\delta/2$ and $\arg\eta=\phi-\delta/2$. Partitioning the circle into $P$ equal steps of length $h=2\pi/P$, interpolating in $\delta$ before taking the maximum and then averaging over $\delta$ produces an averaged remainder coefficient $h^2/12$. At each $\delta$-node, interpolating in the common phase $\phi$ gives a maximum remainder coefficient $h^2/8$. On a monomial $\xi^a\eta^b$, the combined remainder weight is
+ \[
+  \frac{h^2}{12}\left(\frac{a-b}{2}\right)^2+\frac{h^2}{8}(a+b)^2
+  =\frac{\pi^2}{12P^2}(7a^2+10ab+7b^2).
+ \]
+ The angular remainder is bounded first for physical matrices $M=(I+\mathbf m\cdot(X,Y,Z))/2$, using $\norm{(1,\mathbf m)}_2\leq\sqrt2$. The postprocessor groups the phase coefficient into the parts independent of $u,b,x-1$ and the parts linear in those three variables. The directed bounds for this calculation are given in \texttt{COMPUTATION.md}. At each node $\delta=kh$, $\phi$ is evaluated on the corresponding shifted grid so that $\arg\xi$ and $\arg\eta$ remain on the original circular grid. Exchanging $z$ and $w$ reverses the signs of $u$, $b$, and two Pauli coordinates of $M$. Thus the opposite phase bins have equal maxima on the exact symmetric grids. In the numerical sums, both bins use the same maximum within the uniform error bound below.
+\end{enumerate}
+
+\paragraph*{Triangular enclosure of the matrix-atom sphere}
+Write $M=(I+m_x X+m_y Y+m_z Z)/2$, so that physical parameters satisfy $\norm{\mathbf m}\leq 1$. The degree-$10$ truncated endpoint functional is convex in $\mathbf m$. Take the unit vectors in directions $(2,i,j)$ for $i,j\in\{0,1,2\}$, together with all sign changes and coordinate permutations, and scale all of them uniformly by $21/20$. We show that the convex hull of these points contains the unit ball, so it suffices to check the functional at these vertices.
+
+By symmetry, consider any direction $(2,a,b)$ with $a,b\in[0,2]$. Split each unit square along its diagonal from bottom-left to top-right into two triangles. Exchanging the last two coordinates if necessary puts $(a,b)$ in a triangle with vertices $(i,j)$, $(i+1,j)$, and $(i+1,j+1)$ for some $i,j\in\{0,1\}$. Set $N_{ij}=\sqrt{4+i^2+j^2}$ and
+\[
+ \alpha=N_{i+1,j}-N_{ij},\qquad
+ \beta=N_{i+1,j+1}-N_{i+1,j},\qquad
+ n=\bigl((N_{ij}-i\alpha-j\beta)/2,\,\alpha,\,\beta\bigr).
+\]
+The three unit directions lie on the plane $n\cdot x=1$. Any ray inside this triangle meets the convex hull of those three unit directions at distance at least $1/\norm{n}$ from the origin. Using the component upper bounds below and summing squares gives $\norm{n}^2<1.102$.
+\begin{center}
+\begin{tabular}{c@{\qquad}ccc}
+\toprule
+$(i,j)$ & $n_1$ & $n_2$ & $n_3$ \\
+\midrule
+$(0,0)$ & $1$     & $0.237$ & $0.214$ \\
+$(0,1)$ & $0.844$ & $0.214$ & $0.551$ \\
+$(1,0)$ & $0.823$ & $0.593$ & $0.172$ \\
+$(1,1)$ & $0.719$ & $0.551$ & $0.465$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Since $(21/20)/\sqrt{1.102}>1.0002$, every unit direction admits a scaled vertex whose projection onto that direction is at least $1.0002$. Hence the exact scaled vertices contain the unit ball in their convex hull. Fixed-point rounding of their coordinates by less than $2\cdot 10^{-12}$ per coordinate is included in the numerical error bound.
+
+\paragraph*{Finite summation and error}
+At each $t$-node we evaluate the Taylor expansion up to total degree $10$. Writing $\mathcal D=1-c(z+w)+zw$, we use integer recurrences for $\mathcal D^{-1}$ and $\mathcal D^{-2}$ to expand the two numerators below and convolve them with the truncated geometric series from \eqref{eq:herglotz},
+\[
+ \mathcal D GD=\begin{pmatrix}z-czw&iszw\\iszw&w-czw\end{pmatrix},
+ \qquad
+ \mathcal D AG=\begin{pmatrix}c-w&is\\is&c-z\end{pmatrix}.
+\]
+Both $M$ and $vv^*$ have four Pauli components, requiring sixteen kernel families. Phase coordinates are computed from Machin bounds for $\pi$ and alternating Taylor sums. The stored complex phase and kernel values differ from their exact values by less than $2\cdot 10^{-12}$. A stored kernel has modulus less than $11$, and each phase monomial has total degree at most $10$, so its input error is below $3\cdot 10^{-11}$.
+
+The two convolution passes reuse their rounded predecessors. For exact recurrences on the stored inputs, put $S=\sum_{a=0}^{10}(1+3\cdot 10^{-12})^a$. In either pass the local complex error is less than $\epsilon=4\cdot 10^{-12}$, by bounding the real intermediates by $5000$ and using binary64 round-to-nearest. The first-pass errors are at most $\epsilon S$, and the second-pass errors are at most $\epsilon S(S+1)<6\cdot 10^{-10}$. Including the error in the at most $121$ products of the expanded convolution gives total error less than $5\cdot 10^{-8}$. Doubling, subtracting the constant-phase kernel, and synthesizing the Pauli components leaves an error below $3\cdot 10^{-7}$ in every complex endpoint coefficient.
+
+The modulus is $1$-Lipschitz and the degree weights sum to less than $0.5$. The coefficient errors thus contribute less than $1.5\cdot 10^{-7}$ to each score. Each of the $63$ moduli is below $1000$, so the errors of less than $2\cdot 10^{-12}$ in the weights contribute less than $2\cdot 10^{-7}$. The remaining scalar operations contribute less than $10^{-8}$, as detailed in \texttt{COMPUTATION.md}. Maxima and averages preserve these uniform error bounds, and the integer phase average is rounded upward. The allowance of $10^{-5}$ covers their sum. Interpolation remainders, homogeneous tails, and the final comparison use directed integer enclosures. Each positive-series tail is bounded by a geometric series with ratio below $1/2$.
+
+The full replay evaluates $47$ grid endpoints. The recorded totals are adjusted by adding the balanced-family contribution $\kappa(B_{\res}(t)-1)$ with upward rounding. The adjustment uses the same coefficient recurrence as Appendix~\ref{sec:arithmetic}, rounding moduli upward through degree $30$ and bounding the rest by $2\sum_{d\geq31}d\,\res^d$. Applying \eqref{eq:bridge} to the adjusted endpoint bounds on the $36$ continuous intervals yields a maximum rational upper bound of
+\[
+ \frac{998384994616}{10^{12}}<1.
+\]
+This bound holds for $\mathcal E$, completing the verification of Proposition~\ref{prop:certificate}.
+
+\section*{Data and code}
+
+The ancillary files contain the verification programs, rational arithmetic and interval certificates, endpoint records, and full replay output. The file \texttt{COMPUTATION.md} maps the computations to the proof steps in Appendices~\ref{sec:arithmetic}--\ref{sec:endpoint-cert}. In that directory, running \texttt{bash replay.sh full} recomputes the endpoint records and checks all intervals, which requires Python~3, Node.js, and a C++17 compiler on a little-endian system with IEEE binary64 doubles. The command \texttt{bash replay.sh logs} performs the rational checks and verifies the interval bounds using the supplied endpoint records.
+
+\begin{thebibliography}{9}
+
+\bibitem{agler}
+J.~Agler and J.~E. McCarthy, \emph{What Hilbert spaces can tell us about bounded functions in the bidisk}, 2009, \url{https://arxiv.org/abs/0901.0907}.
+
+\bibitem{patel}
+S.~Patel, \emph{Improved lower and upper bounds for the bidisc Bohr radius}, Section~3, MathDB problem~59, 2026, \url{https://mathdb.com/p/392062/exact-value-of-the-bohr-radius-of-the-bidisc#s2}.
+
+\bibitem{tomar}
+T.~S. Tomar, \emph{A lower bound for the Bohr radius of the bidisc}, 2026, \url{https://hexagonmath.org/pdf/2611.00483v1}.
+
+\end{thebibliography}
+
+\end{document}
