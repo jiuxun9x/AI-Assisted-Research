@@ -1,0 +1,3 @@
+**Research Status and Disclaimer**
+
+The mathematical manuscripts in this repository are primarily AI-generated. Although most of them have been checked by multiple AI verification tools, including Rethlas-OSV, the maintainer is responsible only for curating and publishing these documents and has not independently verified their proofs or conclusions. All results should still be treated as tentative claims rather than established theorems, with no guarantee of correctness, completeness, originality, or reliability. Independent human verification, critique, corrections, and counterexamples are welcome. Hosting these materials does not imply traditional mathematical authorship.
