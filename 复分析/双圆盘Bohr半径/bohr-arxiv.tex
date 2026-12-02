@@ -24,7 +24,7 @@
   pdftitle={An exact characterization of the Bohr radius of the bidisc},
   pdfkeywords={Bohr radius, bidisc, positive-real functions, unitary realization}
 }
-\author{}
+\author[]{AI Manuscript}
 \date{}
 
 \newcommand{\aiuse}{%
@@ -36,12 +36,10 @@
 \makeatletter
 \let\bohr@setabstract\@setabstract
 \renewcommand{\@setabstract}{%
-  \par\smallskip
-  \begingroup
-    \normalfont\Small
-    \leftskip=3pc \rightskip=3pc
-    \noindent\textsc{AI Manuscript.}\enspace\aiuse\par
-  \endgroup
+  \begin{quotation}
+    \Small
+    \textsc{AI use statement.}\enspace\aiuse
+  \end{quotation}%
   \bohr@setabstract
 }
 \makeatother
@@ -478,6 +476,7 @@ The full replay evaluates $47$ grid endpoints. The recorded totals are adjusted 
 \]
 This bound holds for $\mathcal E$, completing the verification of Proposition~\ref{prop:certificate}.
 
+\clearpage
 \section*{Data and code}
 
 The ancillary files contain the verification programs, rational arithmetic and interval certificates, endpoint records, and full replay output. The file \texttt{COMPUTATION.md} maps the computations to the proof steps in Appendices~\ref{sec:arithmetic}--\ref{sec:endpoint-cert}. In that directory, running \texttt{bash replay.sh full} recomputes the endpoint records and checks all intervals, which requires Python~3, Node.js, and a C++17 compiler on a little-endian system with IEEE binary64 doubles. The command \texttt{bash replay.sh logs} performs the rational checks and verifies the interval bounds using the supplied endpoint records.
