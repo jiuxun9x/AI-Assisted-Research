@@ -8,9 +8,13 @@ The mathematical manuscripts in this repository are primarily AI-generated. Alth
 
 <!-- Add each research area as a top-level item and each project as a nested item. -->
 
-- [Complex Analysis (复分析)](复分析/)
-  - [The Bohr radius of the bidisc](复分析/双圆盘Bohr半径/)
+- [Complex Analysis](complex-analysis/)
+  - [Exact Value of the Bohr Radius of the Bidisc](complex-analysis/bidisc-bohr-radius/)
+
+    双圆盘 Bohr 半径的精确值 · Bohr radius of the bidisk
+
+    **Tags** `complex-analysis` · `bohr-radius` · `bidisc` · `several-complex-variables` · `computer-assisted-proof`
 
     If the main theorem and its computational certificate hold, this manuscript determines the **exact Bohr radius of the unit bidisc**. It is the largest radius $r$ at which $\sum_{j,k\geq 0}|a_{jk}|r^{j+k}\leq 1$ for every holomorphic $f(z,w)=\sum_{j,k\geq 0}a_{jk}z^j w^k$ bounded by one on the unit bidisc. The paper characterizes that radius as the unique solution to $\max_{0\leq t\leq 1} B_r(t)=1$ for its explicit one-parameter family.
 
-    [Paper PDF](复分析/双圆盘Bohr半径/bohr-arxiv.pdf) · [LaTeX source](复分析/双圆盘Bohr半径/bohr-arxiv.tex) · [Computational files](复分析/双圆盘Bohr半径/anc/) · [Replay instructions](复分析/双圆盘Bohr半径/anc/README.txt)
+    [Paper PDF](complex-analysis/bidisc-bohr-radius/exact-value-of-the-bohr-radius-of-the-bidisc.pdf) · [LaTeX source](complex-analysis/bidisc-bohr-radius/exact-value-of-the-bohr-radius-of-the-bidisc.tex) · [Computational files](complex-analysis/bidisc-bohr-radius/anc/) · [Replay instructions](complex-analysis/bidisc-bohr-radius/anc/README.txt)
