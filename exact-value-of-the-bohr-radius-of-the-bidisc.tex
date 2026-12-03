@@ -31,7 +31,8 @@
   GPT-6.2 Astra was used to develop the proof. GPT-6.2 Sol
   (max reasoning effort) was used to organize the manuscript and
   the computational certificate. Gemini 4 Hydrogen (XHigh) was used
-  to polish the English exposition.%
+  to polish the English exposition. OpenAI Codex prepared the finite
+  Schur certificate and its standalone verifier.%
 }
 \makeatletter
 \let\bohr@setabstract\@setabstract
@@ -477,9 +478,43 @@ The full replay evaluates $47$ grid endpoints. The recorded totals are adjusted 
 This bound holds for $\mathcal E$, completing the verification of Proposition~\ref{prop:certificate}.
 
 \clearpage
+\section{An exact finite Schur witness}\label{sec:finite-schur-witness}
+
+The family from Section~1 gives a strict upper bound on $K_2$ by a finite calculation. Take
+\[
+ t=\frac{35589544544644027}{10^{17}},\qquad
+ E=10^{30},\qquad
+ r_+=\frac{3028252794909875948219}{10^{22}}.
+\]
+Write $H_t=N_t/D_t$, with the numerator and denominator from Section~1. Its positive real part implies that
+$f=(ED_t-N_t)/(ED_t+N_t)$ belongs to the Schur class on $\D^2$.
+Let $a_{jk}=[z^jw^k]f$. For $t=u/v$, set $M=v^2+u^2$, $C=v^2-u^2$, and $S=2uv$. Then
+\[
+ M(ED_t+N_t)=A+B(z+w)+Jzw,\qquad
+ A=M(E+1),\quad B=-EC+iS,\quad J=M(E-1).
+\]
+Write $U=M(ED_t-N_t)$, and put $P_{jk}=A^{j+k+1}a_{jk}$. Comparing coefficients gives the Gaussian integer recurrence
+\[
+ P_{jk}=A^{j+k}[z^jw^k]U-B(P_{j-1,k}+P_{j,k-1})-AJ P_{j-1,k-1},
+\]
+where coefficients with negative indices vanish. The exact certificate computes the $1431$ terms through total degree $52$. Integer square roots and divisions give
+\[
+ \sum_{j+k\leq 52}\left\lfloor 10^{65}|a_{jk}|r_+^{j+k}\right\rfloor
+   =10^{65}+69363932872400.
+\]
+The finite majorant exceeds one at $r_+$ and stays above one at some smaller radius by continuity. Thus $K_2<r_+$. This improves the finite upper bound of Jacob~\cite{jacob} by $10^{-22}$.
+
+At the lower endpoint
+\[
+ r_-=\frac{3028252794909875948218}{10^{22}},
+\]
+the dyadic certificate gives $\max_{0\leq t\leq 1} B_{r_-}(t)<1$ using an exact coefficient recurrence, a second derivative bound, and a geometric tail. This verifies $r_-<R$. Transferring that lower endpoint to $K_2$ uses Theorem~\ref{thm:radius}.
+
 \section*{Data and code}
 
 The ancillary files contain the verification programs, rational arithmetic and interval certificates, endpoint records, and full replay output. The file \texttt{COMPUTATION.md} maps the computations to the proof steps in Appendices~\ref{sec:arithmetic}--\ref{sec:endpoint-cert}. In that directory, running \texttt{bash replay.sh full} recomputes the endpoint records and checks all intervals, which requires Python~3, Node.js, and a C++17 compiler on a little-endian system with IEEE binary64 doubles. The command \texttt{bash replay.sh logs} performs the rational checks and verifies the interval bounds using the supplied endpoint records.
+
+The certificate for Appendix~\ref{sec:finite-schur-witness} is in \texttt{certificates/59a/} in the \href{https://github.com/jiuxun9x/exact-value-of-the-bohr-radius-of-the-bidisc/releases/tag/v1.0.0}{versioned repository archive}. Running \texttt{python3 -I -O verify.py} there replays the finite witness with Python~3.8 or later and its standard library. The option \texttt{--part all} also checks the lower endpoint for the scalar root on the supplied dyadic grid.
 
 \begin{thebibliography}{9}
 
@@ -491,6 +526,9 @@ S.~Patel, \emph{Improved lower and upper bounds for the bidisc Bohr radius}, Sec
 
 \bibitem{tomar}
 T.~S. Tomar, \emph{A lower bound for the Bohr radius of the bidisc}, 2026, \url{https://hexagonmath.org/pdf/2611.00483v1}.
+
+\bibitem{jacob}
+Jacob (\texttt{@Jac0xb}), \emph{Lean 4 and exact integer certificate for the bidisc Bohr radius bound}, 2026, \href{https://github.com/Jac0xb/c59a-bidisc-bohr-lean/tree/cc352bb1933f15db0ffee7ba0632c93d5b154bb2}{archived proof and checker}.
 
 \end{thebibliography}
 
